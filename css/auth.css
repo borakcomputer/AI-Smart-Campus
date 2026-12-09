@@ -1,0 +1,71 @@
+.auth-bg {
+  font-family: Inter, system-ui, -apple-system, sans-serif !important;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(147, 197, 253, .3), transparent 34%),
+    radial-gradient(circle at 88% 82%, rgba(196, 181, 253, .24), transparent 32%),
+    #f8fafc !important;
+  animation: none !important;
+}
+
+.auth-card {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 1.25rem !important;
+  box-shadow: 0 24px 64px -36px rgba(15, 23, 42, .38) !important;
+  transform: none !important;
+  animation: authCardIn .24s ease-out both !important;
+}
+
+@keyframes authCardIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.auth-card::before,
+.auth-card::after,
+.brand-float::after,
+#fx,
+#float-icons,
+#cursor-glow {
+  display: none !important;
+}
+
+.brand-float,
+.anim-item,
+.anim-title {
+  animation: none !important;
+}
+
+.brand-float {
+  cursor: default !important;
+}
+
+.anim-item {
+  opacity: 1 !important;
+}
+
+.anim-title {
+  background: none !important;
+  color: #1e3a8a !important;
+  -webkit-text-fill-color: #1e3a8a !important;
+}
+
+.auth-card .input {
+  min-height: 2.75rem;
+  border-radius: .75rem;
+}
+
+.auth-card .input:focus {
+  transform: none;
+}
+
+.auth-card .btn {
+  min-height: 3rem;
+  border-radius: .75rem;
+}
+
+@media (max-width: 640px) {
+  .auth-card {
+    padding: 1.25rem !important;
+    border-radius: 1rem !important;
+  }
+}

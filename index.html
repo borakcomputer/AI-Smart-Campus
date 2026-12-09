@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Smart Campus</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/password-toggle.css" />
+  <style>
+/* ===== Smart Campus – Login animations (style.css ar por load korbe) ===== */
+
+/* 1. Background: slow moving gradient */
+.auth-bg {
+  background: linear-gradient(120deg, #dbeafe, #e0e7ff, #cffafe, #dbeafe);
+  background-size: 300% 300%;
+  animation: bgShift 14s ease-in-out infinite;
+  overflow: hidden;
+  position: relative;
+}
+@keyframes bgShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* 2. Floating orbs */
+.bg-orb { position: absolute; border-radius: 9999px; filter: blur(60px); opacity: .55; pointer-events: none; }
+.bg-orb-1 { width: 280px; height: 280px; background: #60a5fa; top: -60px; left: -60px;  animation: orbA 12s ease-in-out infinite; }
+.bg-orb-2 { width: 240px; height: 240px; background: #a78bfa; bottom: -50px; right: -40px; animation: orbB 15s ease-in-out infinite; }
+.bg-orb-3 { width: 180px; height: 180px; background: #22d3ee; top: 45%; left: 62%;       animation: orbC 10s ease-in-out infinite; }
+@keyframes orbA { 0%,100% { transform: translate(0,0) scale(1); }   50% { transform: translate(70px,50px) scale(1.2); } }
+@keyframes orbB { 0%,100% { transform: translate(0,0) scale(1); }   50% { transform: translate(-80px,-60px) scale(1.15); } }
+@keyframes orbC { 0%,100% { transform: translate(0,0) scale(1); }   50% { transform: translate(-50px,40px) scale(.85); } }
+
+/* 3. Card entrance */
+.auth-card { position: relative; z-index: 1; animation: cardIn .8s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(40px) scale(.94); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 4. Logo: float + pulse ring */
+.brand-float { position: relative; animation: logoPop .7s .3s cubic-bezier(.34,1.56,.64,1) both, logoFloat 3.5s 1s ease-in-out infinite; }
+.brand-float::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  border: 2px solid #3b82f6; animation: ring 2.4s 1s ease-out infinite;
+}
+@keyframes logoPop   { from { opacity: 0; transform: scale(0) rotate(-180deg); } to { opacity: 1; transform: none; } }
+@keyframes logoFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes ring      { from { opacity: .8; transform: scale(1); } to { opacity: 0; transform: scale(1.8); } }
+
+/* 5. Title shimmer */
+.anim-title {
+  background: linear-gradient(90deg, #1e3a8a 20%, #3b82f6 45%, #06b6d4 55%, #1e3a8a 80%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shimmerText 5s linear infinite;
+}
+@keyframes shimmerText { to { background-position: -250% 0; } }
+
+/* 6. Stagger: ekta ekta kore ashe */
+.anim-item { opacity: 0; animation: slideUp .6s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i, 0) * .12s + .45s); }
+@keyframes slideUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* 7. Input focus */
+.input { transition: box-shadow .25s ease, border-color .25s ease, transform .25s ease; }
+.input:focus { transform: translateY(-2px); border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59,130,246,.18), 0 8px 18px -8px rgba(59,130,246,.45); }
+
+/* 8. Button: hover lift + shine + ripple */
+.btn { position: relative; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+.btn:hover  { transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(37,99,235,.6); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn::before {
+  content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.45), transparent);
+  transform: skewX(-20deg); animation: shine 3.2s 1.5s ease-in-out infinite;
+}
+@keyframes shine { 0% { left: -80%; } 40%, 100% { left: 140%; } }
+.ripple {
+  position: absolute; border-radius: 9999px; background: rgba(255,255,255,.55);
+  transform: scale(0); animation: rippleOut .6s ease-out forwards; pointer-events: none;
+}
+@keyframes rippleOut { to { transform: scale(4); opacity: 0; } }
+
+/* 9. Loading state (JS e .is-loading add korle) */
+.btn.is-loading { pointer-events: none; opacity: .85; }
+.btn.is-loading::after {
+  content: ""; display: inline-block; width: 16px; height: 16px; margin-left: 10px; vertical-align: -3px;
+  border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 10. Error: shake + message fade */
+.anim-shake { animation: shake .5s ease; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-9px); } 40%,80% { transform: translateX(9px); } }
+#msg:not(:empty) { animation: msgIn .35s ease both; }
+@keyframes msgIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* 11. Link underline slide */
+.anim-link { position: relative; }
+.anim-link::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: currentColor; transition: width .3s ease; }
+.anim-link:hover::after { width: 100%; }
+
+/* Accessibility: jader motion bondho kora ache tader jonno */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .anim-item { opacity: 1; }
+}
+  </style>
+  <!-- FX-PRO css -->
+  <style>
+    @property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+
+    /* Particle network canvas */
+    #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+    /* 3D tilt card (mouse er sathe ghore) */
+    .auth-card { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); }
+    @keyframes cardIn {
+      from { opacity: 0; transform: perspective(900px) rotateX(0deg) rotateY(0deg) translateY(40px) scale(.94); }
+      to   { opacity: 1; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0) scale(1); }
+    }
+
+    /* Mouse spotlight glow */
+    .auth-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+      background: radial-gradient(380px circle at var(--mx) var(--my), rgba(59,130,246,.15), transparent 60%); }
+    .auth-card:hover::before { opacity: 1; }
+
+    /* Ghurte thaka rainbow border */
+    .auth-card::after { content: ""; position: absolute; inset: -2px; border-radius: calc(1rem + 2px); padding: 2px; pointer-events: none;
+      background: conic-gradient(from var(--ang), transparent 0 65%, #3b82f6, #06b6d4, #a78bfa, transparent);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask-composite: exclude;
+      animation: spinAng 5s linear infinite; }
+    @keyframes spinAng { to { --ang: 360deg; } }
+
+    /* Label focus effect */
+    form label { display: inline-block; transition: color .25s, transform .25s; }
+    form div:focus-within > label { color: #2563eb; transform: translateX(4px); }
+
+    /* Typewriter caret */
+    .tw-caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: #3b82f6; animation: blink .8s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Magnetic button */
+    .btn { transition: background .2s, transform .2s, box-shadow .2s, translate .15s ease-out; }
+
+    /* Password strength meter */
+    .pw-meter { height: 6px; margin-top: 8px; border-radius: 9999px; background: #e2e8f0; overflow: hidden; }
+    .pw-fill { height: 100%; width: 0; border-radius: inherit; transition: width .45s cubic-bezier(.2,.8,.2,1), background-color .3s; }
+    .pw-text { min-height: 1em; margin-top: 4px; font-size: .7rem; font-weight: 600; transition: color .3s; }
+
+    /* Success overlay: check draw */
+    .done-overlay { position: absolute; inset: 0; z-index: 5; border-radius: inherit; background: rgba(255,255,255,.95);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; animation: fadeIn .35s ease both; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .done-overlay svg { width: 90px; height: 90px; }
+    .done-overlay circle { fill: none; stroke: #10b981; stroke-width: 4; stroke-dasharray: 176; stroke-dashoffset: 176; animation: draw .6s .1s ease forwards; }
+    .done-overlay path { fill: none; stroke: #10b981; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 50; stroke-dashoffset: 50; animation: draw .4s .6s ease forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .done-overlay p { font-weight: 700; color: #047857; text-align: center; padding: 0 16px; animation: slideUp .5s .8s both; }
+
+    /* Page leave fade */
+    body { transition: opacity .28s ease; }
+    body.leaving { opacity: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #fx { display: none; }
+      .auth-card::after { animation: none; }
+    }
+  </style>
+  <!-- FX-PRO2 css -->
+  <style>
+    /* Floating campus icons */
+    #float-icons { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+    .fi { position: absolute; bottom: -70px; opacity: 0; animation: floatUp var(--d) linear var(--dl) infinite; }
+    @keyframes floatUp {
+      0%   { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      10%  { opacity: .35; }
+      50%  { transform: translate(var(--sw), -55vh) rotate(180deg); }
+      90%  { opacity: .35; }
+      100% { transform: translate(0, -115vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Cursor glow follower */
+    #cursor-glow { position: fixed; top: 0; left: 0; width: 320px; height: 320px; margin: -160px 0 0 -160px; border-radius: 9999px; pointer-events: none; z-index: 0;
+      background: radial-gradient(circle, rgba(59,130,246,.2), transparent 65%); will-change: transform; }
+
+    /* Click rings */
+    .click-ring { position: fixed; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid rgba(59,130,246,.65); border-radius: 9999px; pointer-events: none; z-index: 40; animation: ringOut .7s ease-out forwards; }
+    @keyframes ringOut { to { transform: scale(9); opacity: 0; } }
+
+    /* Logo: hover grow + click spin */
+    .brand-float { cursor: pointer; transition: scale .25s ease, rotate .7s cubic-bezier(.34,1.56,.64,1); }
+    .brand-float:hover { scale: 1.12; }
+
+    /* Input valid / invalid state */
+    .input.is-ok  { border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.15); animation: okPulse .6s ease; }
+    .input.is-bad { border-color: #f43f5e; box-shadow: 0 0 0 3px rgba(244,63,94,.15); animation: inputShake .4s ease; }
+    @keyframes okPulse { from { box-shadow: 0 0 0 0 rgba(16,185,129,.55); } to { box-shadow: 0 0 0 12px rgba(16,185,129,0); } }
+    @keyframes inputShake { 0%,100% { translate: 0; } 25% { translate: -6px; } 50% { translate: 6px; } 75% { translate: -3px; } }
+
+    /* Caps lock warning */
+    .caps-warn { max-height: 0; opacity: 0; overflow: hidden; font-size: .72rem; font-weight: 600; color: #b45309; transition: max-height .3s, opacity .3s, margin .3s; }
+    .caps-warn.show { max-height: 24px; opacity: 1; margin-top: 6px; }
+
+    @media (prefers-reduced-motion: reduce) { #float-icons, #cursor-glow { display: none; } }
+  </style>
+</head>
+<body class="min-h-screen auth-bg flex items-center justify-center p-4">
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+  <div class="auth-card w-full max-w-md bg-white/95 backdrop-blur rounded-2xl shadow-xl p-8 border border-white">
+    <div class="brand-float w-14 h-14 mx-auto rounded-xl bg-blue-600 text-white text-2xl font-bold flex items-center justify-center shadow-lg shadow-blue-600/30">SC</div>
+    <h1 class="anim-title anim-item text-2xl font-bold text-center mt-4" style="--i:0">Smart Campus</h1>
+    <p class="anim-item text-center text-slate-500 text-sm mb-6" style="--i:1">College Management & Student Portal</p>
+    <form id="loginForm" class="space-y-4">
+      <div class="anim-item" style="--i:2"><label class="text-sm font-semibold text-slate-700">Email Address</label>
+        <input name="email" type="email" required class="input mt-1" placeholder="Enter your email" /></div>
+      <div class="anim-item" style="--i:3"><label class="text-sm font-semibold text-slate-700">Password</label>
+        <input name="password" type="password" required class="input mt-1" placeholder="Enter your password" /></div>
+      <button class="btn w-full py-3 anim-item" style="--i:4">Login</button>
+      <p id="msg" class="text-sm text-center text-rose-600"></p>
+    </form>
+    <p class="anim-item text-center text-sm text-slate-600 mt-5" style="--i:5">
+      New student? <a href="register.html" class="anim-link text-blue-600 font-semibold">Register here</a>
+    </p>
+    <p class="anim-item text-center text-xs text-slate-400 mt-4" style="--i:6">© 2026 Smart Campus</p>
+  </div>
+  <script>const ROOT = "./";</script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/password-toggle.js"></script>
+  <script src="js/login.js"></script>
+  <script>
+// Button ripple + loading + error shake
+(function () {
+  const card = document.querySelector('.auth-card');
+  const form = document.getElementById('loginForm');
+  const msg  = document.getElementById('msg');
+  const btn  = form && form.querySelector('.btn');
+
+  // Ripple on click
+  if (btn) {
+    btn.addEventListener('click', function (e) {
+      const r = btn.getBoundingClientRect();
+      const size = Math.max(r.width, r.height);
+      const el = document.createElement('span');
+      el.className = 'ripple';
+      el.style.width = el.style.height = size + 'px';
+      el.style.left = (e.clientX - r.left - size / 2) + 'px';
+      el.style.top  = (e.clientY - r.top  - size / 2) + 'px';
+      btn.appendChild(el);
+      setTimeout(() => el.remove(), 650);
+    });
+  }
+
+  // Submit howar por loading spinner (login.js ar kaj e haat deya hocche na)
+  if (form && btn) {
+    form.addEventListener('submit', function () {
+      btn.classList.add('is-loading');
+      setTimeout(() => btn.classList.remove('is-loading'), 4000);
+    });
+  }
+
+  // Error message ashle card shake + loading off
+  if (msg && card) {
+    new MutationObserver(function () {
+      if (msg.textContent.trim()) {
+        btn && btn.classList.remove('is-loading');
+        card.classList.remove('anim-shake');
+        void card.offsetWidth; // restart animation
+        card.classList.add('anim-shake');
+      }
+    }).observe(msg, { childList: true, characterData: true, subtree: true });
+  }
+})();
+  </script>
+  <!-- FX-PRO js -->
+  <script>
+    (function () {
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const hover = matchMedia("(hover: hover)").matches;
+      const card = document.querySelector(".auth-card");
+      const msg = document.getElementById("msg");
+
+      /* Page leave fade (link e click korle) */
+      document.addEventListener("click", function (e) {
+        const a = e.target.closest("a[href]");
+        if (!a || a.target || e.ctrlKey || e.metaKey || /^(#|mailto:|tel:|javascript:)/.test(a.getAttribute("href"))) return;
+        e.preventDefault();
+        document.body.classList.add("leaving");
+        setTimeout(() => (location.href = a.href), 280);
+      });
+
+      /* Password strength meter (register page) */
+      const pw = document.getElementById("regPassword");
+      if (pw) {
+        const host = pw.closest(".anim-item") || pw.parentElement;
+        const meter = document.createElement("div");
+        meter.className = "pw-meter";
+        meter.innerHTML = '<div class="pw-fill"></div>';
+        const txt = document.createElement("div");
+        txt.className = "pw-text";
+        host.append(meter, txt);
+        const fill = meter.firstChild;
+        const L = [["", 0, "#e2e8f0"], ["Weak", 25, "#f43f5e"], ["Okay", 50, "#f59e0b"], ["Good", 75, "#84cc16"], ["Strong", 100, "#10b981"]];
+        pw.addEventListener("input", function () {
+          const v = pw.value;
+          let s = (v.length >= 6) + (v.length >= 10) + (/[a-z]/.test(v) && /[A-Z]/.test(v)) + (/\d/.test(v) && /[^A-Za-z0-9]/.test(v));
+          if (v && !s) s = 1;
+          if (!v) s = 0;
+          fill.style.width = L[s][1] + "%";
+          fill.style.backgroundColor = L[s][2];
+          txt.textContent = L[s][0];
+          txt.style.color = L[s][2];
+        });
+      }
+
+      /* Success: check mark + confetti */
+      function confetti() {
+        const c = document.createElement("canvas");
+        c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50";
+        document.body.append(c);
+        const w = (c.width = innerWidth), h = (c.height = innerHeight), x = c.getContext("2d");
+        const col = ["#3b82f6", "#06b6d4", "#a78bfa", "#10b981", "#f59e0b", "#f43f5e"];
+        const P = Array.from({ length: 90 }, () => ({ x: w / 2, y: h / 2, vx: (Math.random() - .5) * 14, vy: Math.random() * -14 - 3, s: Math.random() * 8 + 4, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: col[(Math.random() * 6) | 0] }));
+        let f = 0;
+        (function loop() {
+          x.clearRect(0, 0, w, h);
+          for (const p of P) {
+            p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += p.va;
+            x.save(); x.translate(p.x, p.y); x.rotate(p.a);
+            x.fillStyle = p.c; x.globalAlpha = Math.max(0, 1 - f / 90);
+            x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore();
+          }
+          if (++f < 90) requestAnimationFrame(loop); else c.remove();
+        })();
+      }
+      if (msg && card) {
+        new MutationObserver(function () {
+          if (!msg.textContent.trim() || !msg.className.includes("emerald") || card.querySelector(".done-overlay")) return;
+          const o = document.createElement("div");
+          o.className = "done-overlay";
+          o.innerHTML = '<svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="28"/><path d="M31 45 L40 54 L58 34"/></svg><p></p>';
+          o.querySelector("p").textContent = msg.textContent;
+          card.append(o);
+          if (!reduce) confetti();
+        }).observe(msg, { childList: true, characterData: true, subtree: true });
+      }
+
+      if (reduce) return;
+
+      /* Particle network background */
+      (function () {
+        const c = document.createElement("canvas");
+        c.id = "fx";
+        document.body.prepend(c);
+        const x = c.getContext("2d");
+        let w, h, P = [];
+        function fit() {
+          w = c.width = innerWidth; h = c.height = innerHeight;
+          P = Array.from({ length: Math.min(70, Math.floor(w * h / 18000)) }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5, r: Math.random() * 2 + 1 }));
+        }
+        fit();
+        addEventListener("resize", fit);
+        (function loop() {
+          x.clearRect(0, 0, w, h);
+          for (const p of P) {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+            x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fillStyle = "rgba(59,130,246,.55)"; x.fill();
+          }
+          for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+            const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y);
+            if (d < 110) {
+              x.strokeStyle = "rgba(59,130,246," + .22 * (1 - d / 110) + ")";
+              x.beginPath(); x.moveTo(P[i].x, P[i].y); x.lineTo(P[j].x, P[j].y); x.stroke();
+            }
+          }
+          requestAnimationFrame(loop);
+        })();
+      })();
+
+      /* 3D tilt + spotlight */
+      if (card && hover) {
+        let tx = 0, ty = 0, cx = 0, cy = 0;
+        card.addEventListener("mousemove", function (e) {
+          const r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+          tx = (px - .5) * 10; ty = (.5 - py) * 8;
+          card.style.setProperty("--mx", px * 100 + "%");
+          card.style.setProperty("--my", py * 100 + "%");
+        });
+        card.addEventListener("mouseleave", () => { tx = ty = 0; });
+        (function tilt() {
+          cx += (tx - cx) * .1; cy += (ty - cy) * .1;
+          card.style.setProperty("--ry", cx.toFixed(2) + "deg");
+          card.style.setProperty("--rx", cy.toFixed(2) + "deg");
+          requestAnimationFrame(tilt);
+        })();
+      }
+
+      /* Typewriter subtitle */
+      const sub = document.querySelector(".auth-card p.text-slate-500");
+      if (sub) {
+        const full = sub.textContent.trim();
+        sub.style.minHeight = sub.offsetHeight + "px";
+        sub.textContent = "";
+        const cur = document.createElement("span");
+        cur.className = "tw-caret";
+        let i = 0;
+        setTimeout(function step() {
+          sub.textContent = full.slice(0, ++i);
+          sub.appendChild(cur);
+          if (i < full.length) setTimeout(step, 35); else setTimeout(() => cur.remove(), 1800);
+        }, 1100);
+      }
+
+      /* Magnetic button */
+      const b = document.querySelector(".btn");
+      if (b && hover) {
+        b.addEventListener("mousemove", function (e) {
+          const r = b.getBoundingClientRect();
+          b.style.translate = (e.clientX - r.left - r.width / 2) * .12 + "px " + (e.clientY - r.top - r.height / 2) * .25 + "px";
+        });
+        b.addEventListener("mouseleave", () => (b.style.translate = ""));
+      }
+    })();
+  </script>
+  <!-- FX-PRO2 js -->
+  <script>
+    (function () {
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const hover = matchMedia("(hover: hover)").matches;
+      const form = document.querySelector("form");
+
+      /* 1. Input valid / invalid animation (blur hole) */
+      if (form) {
+        form.querySelectorAll(".input").forEach(function (el) {
+          function mark(final) {
+            el.classList.remove("is-ok", "is-bad");
+            if (!el.value.trim()) return;
+            if (el.checkValidity()) el.classList.add("is-ok");
+            else if (final) el.classList.add("is-bad");
+          }
+          el.addEventListener("blur", () => mark(true));
+          el.addEventListener("input", function () {
+            if (el.classList.contains("is-bad") && el.checkValidity()) mark(false);
+            else if (el.classList.contains("is-ok") && !el.checkValidity()) el.classList.remove("is-ok");
+          });
+        });
+      }
+
+      /* 2. Caps Lock warning */
+      document.querySelectorAll("input[type=password]").forEach(function (pw) {
+        const host = pw.closest(".anim-item") || pw.parentElement;
+        const w = document.createElement("div");
+        w.className = "caps-warn";
+        w.textContent = "Caps Lock is on";
+        host.append(w);
+        const check = (e) => w.classList.toggle("show", !!(e.getModifierState && e.getModifierState("CapsLock")));
+        pw.addEventListener("keydown", check);
+        pw.addEventListener("keyup", check);
+        pw.addEventListener("blur", () => w.classList.remove("show"));
+      });
+
+      /* 3. Logo click spin */
+      const logo = document.querySelector(".brand-float");
+      if (logo) {
+        let deg = 0;
+        logo.addEventListener("click", () => { deg += 360; logo.style.rotate = deg + "deg"; });
+      }
+
+      if (reduce) return;
+
+      /* 4. Title scramble */
+      const h1 = document.querySelector(".auth-card h1");
+      if (h1) {
+        const final = h1.textContent, chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&";
+        let busy = false;
+        function scramble() {
+          if (busy) return;
+          busy = true;
+          let f = 0;
+          const total = 28;
+          const id = setInterval(function () {
+            const keep = Math.floor((f / total) * final.length);
+            h1.textContent = final.split("").map((c, i) => (i < keep || c === " " ? c : chars[(Math.random() * chars.length) | 0])).join("");
+            if (++f > total) { clearInterval(id); h1.textContent = final; busy = false; }
+          }, 35);
+        }
+        setTimeout(scramble, 500);
+        h1.addEventListener("mouseenter", scramble);
+      }
+
+      /* 5. Floating campus icons */
+      const box = document.createElement("div");
+      box.id = "float-icons";
+      const icons = ["🎓", "📚", "✏️", "💡", "🧪", "💻", "📐", "🔬"];
+      for (let i = 0; i < 12; i++) {
+        const s = document.createElement("span");
+        s.className = "fi";
+        s.textContent = icons[i % icons.length];
+        s.style.left = Math.random() * 96 + "%";
+        s.style.fontSize = 20 + Math.random() * 16 + "px";
+        s.style.setProperty("--d", 14 + Math.random() * 14 + "s");
+        s.style.setProperty("--dl", -Math.random() * 20 + "s");
+        s.style.setProperty("--sw", (Math.random() - .5) * 140 + "px");
+        box.append(s);
+      }
+      document.body.prepend(box);
+
+      /* 6. Click rings (background e click korle) */
+      document.addEventListener("click", function (e) {
+        if (e.target.closest(".auth-card")) return;
+        const r = document.createElement("div");
+        r.className = "click-ring";
+        r.style.left = e.clientX + "px";
+        r.style.top = e.clientY + "px";
+        document.body.append(r);
+        setTimeout(() => r.remove(), 750);
+      });
+
+      if (!hover) return;
+
+      /* 7. Cursor glow + orb parallax */
+      const glow = document.createElement("div");
+      glow.id = "cursor-glow";
+      document.body.prepend(glow);
+      const orbs = [...document.querySelectorAll(".bg-orb")];
+      const depth = [30, -40, 22];
+      let mx = innerWidth / 2, my = innerHeight / 2, gx = mx, gy = my;
+      addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; });
+      (function loop() {
+        gx += (mx - gx) * .12; gy += (my - gy) * .12;
+        glow.style.transform = "translate(" + gx + "px," + gy + "px)";
+        const nx = (gx / innerWidth - .5), ny = (gy / innerHeight - .5);
+        orbs.forEach((o, i) => (o.style.translate = nx * depth[i % 3] * 3 + "px " + ny * depth[i % 3] * 3 + "px"));
+        requestAnimationFrame(loop);
+      })();
+    })();
+  </script>
+</body>
+</html>
