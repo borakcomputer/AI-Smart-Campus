@@ -35,7 +35,11 @@ function copyClassicScripts() {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "VITE_");
-  const apiUrl = env.VITE_API_URL || "http://localhost:7630/api";
+  const configuredApiUrl = env.VITE_API_URL?.trim();
+  if (process.env.VERCEL && mode === "production" && !configuredApiUrl) {
+    throw new Error("Set VITE_API_URL in the Vercel project environment variables.");
+  }
+  const apiUrl = configuredApiUrl || "http://localhost:7630/api";
 
   return {
     plugins: [injectApiUrl(apiUrl), copyClassicScripts()],

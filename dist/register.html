@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Create account | Smart Campus</title>
+  <title>Student Registration | Smart Campus</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <style>body{font-family:Inter,system-ui,sans-serif}.input{background:#fff;border:1px solid #cbd5e1;border-radius:.5rem;outline:none;width:100%;padding:.6rem .75rem;font-size:.875rem}.input:focus{border-color:#2563eb;box-shadow:0 0 0 3px #2563eb26}.btn{color:#fff;background:#2563eb;border-radius:.5rem;font-weight:600;transition:background .2s,transform .2s,box-shadow .2s}.btn:hover{background:#1d4ed8}.btn:disabled{opacity:.6;cursor:not-allowed}</style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" />
+  <style>body{font-family:Noto Sans Bengali,system-ui,sans-serif}.input{background:#fff;border:1px solid #cbd5e1;border-radius:.5rem;outline:none;width:100%;padding:.6rem .75rem;font-size:.875rem}.input:focus{border-color:#2563eb;box-shadow:0 0 0 3px #2563eb26}.btn{color:#fff;background:#2563eb;border-radius:.5rem;font-weight:600;transition:background .2s,transform .2s,box-shadow .2s}.btn:hover{background:#1d4ed8}.btn:disabled{opacity:.6;cursor:not-allowed}</style>
 
   <!-- ===================== ANIMATIONS ===================== -->
   <style>body.auth-bg{background:linear-gradient(120deg,#dbeafe,#e0e7ff,#cffafe,#dbeafe) 0 0/300% 300%;animation:14s ease-in-out infinite bgShift;position:relative;overflow-x:hidden}@keyframes bgShift{0%,to{background-position:0%}50%{background-position:100%}}.bg-orb{filter:blur(60px);opacity:.55;pointer-events:none;border-radius:9999px;position:absolute}.bg-orb-1{background:#60a5fa;width:280px;height:280px;animation:12s ease-in-out infinite orbA;top:-60px;left:-60px}.bg-orb-2{background:#a78bfa;width:240px;height:240px;animation:15s ease-in-out infinite orbB;bottom:-50px;right:-40px}.bg-orb-3{background:#22d3ee;width:180px;height:180px;animation:10s ease-in-out infinite orbC;top:45%;left:62%}@keyframes orbA{0%,to{transform:translate(0)scale(1)}50%{transform:translate(70px,50px)scale(1.2)}}@keyframes orbB{0%,to{transform:translate(0)scale(1)}50%{transform:translate(-80px,-60px)scale(1.15)}}@keyframes orbC{0%,to{transform:translate(0)scale(1)}50%{transform:translate(-50px,40px)scale(.85)}}.auth-card{z-index:1;animation:.8s cubic-bezier(.2,.8,.2,1) both cardIn;position:relative}@keyframes cardIn{0%{opacity:0;transform:translateY(40px)scale(.94)}to{opacity:1;transform:none}}.brand-float{animation:.7s cubic-bezier(.34,1.56,.64,1) .3s both logoPop,3.5s ease-in-out 1s infinite logoFloat;position:relative}.brand-float:after{content:"";border-radius:inherit;border:2px solid #3b82f6;animation:2.4s ease-out 1s infinite ring;position:absolute;inset:0}@keyframes logoPop{0%{opacity:0;transform:scale(0)rotate(-180deg)}to{opacity:1;transform:none}}@keyframes logoFloat{0%,to{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes ring{0%{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.8)}}.anim-title{background:linear-gradient(90deg,#1e3a8a 20%,#3b82f6 45%,#06b6d4 55%,#1e3a8a 80%) 0 0/250% 100%;color:#0000;-webkit-background-clip:text;background-clip:text;animation:5s linear infinite shimmerText}@keyframes shimmerText{to{background-position:-250% 0}}.anim-item{opacity:0;animation:.6s cubic-bezier(.2,.8,.2,1) forwards slideUp;animation-delay:calc(var(--i,0) * 90ms + .45s)}@keyframes slideUp{0%{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}.input{transition:box-shadow .25s,border-color .25s,transform .25s}.input:focus{border-color:#3b82f6;transform:translateY(-2px);box-shadow:0 0 0 4px #3b82f62e,0 8px 18px -8px #3b82f673}.btn{position:relative;overflow:hidden}.btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px #2563eb99}.btn:not(:disabled):active{transform:translateY(0)scale(.98)}.btn:before{content:"";background:linear-gradient(120deg,#0000,#ffffff73,#0000);width:50%;height:100%;animation:3.2s ease-in-out 1.8s infinite shine;position:absolute;top:0;left:-80%;transform:skew(-20deg)}@keyframes shine{0%{left:-80%}40%,to{left:140%}}.ripple{pointer-events:none;background:#ffffff8c;border-radius:9999px;animation:.6s ease-out forwards rippleOut;position:absolute;transform:scale(0)}@keyframes rippleOut{to{opacity:0;transform:scale(4)}}.btn:disabled:after{content:"";vertical-align:-3px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;width:16px;height:16px;margin-left:10px;animation:.7s linear infinite spin;display:inline-block}@keyframes spin{to{transform:rotate(360deg)}}.anim-shake{animation:.5s shake}@keyframes shake{0%,to{transform:translate(0)}20%,60%{transform:translate(-9px)}40%,80%{transform:translate(9px)}}#msg:not(:empty){animation:.35s both msgIn}@keyframes msgIn{0%{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}.anim-success{animation:1s successGlow}@keyframes successGlow{0%,to{box-shadow:0 20px 25px -5px #0000001a}50%{box-shadow:0 0 0 6px #10b98140,0 20px 40px -10px #10b98180}}.anim-link{position:relative}.anim-link:after{content:"";background:currentColor;width:0;height:2px;transition:width .3s;position:absolute;bottom:-2px;left:0}.anim-link:hover:after{width:100%}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}.anim-item{opacity:1}}</style>
   <!-- FX-PRO css -->
-  <style>@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}#fx{pointer-events:none;z-index:0;width:100%;height:100%;position:fixed;inset:0}.auth-card{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry))}@keyframes cardIn{0%{opacity:0;transform:perspective(900px)rotateX(0)rotateY(0)translateY(40px)scale(.94)}to{opacity:1;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0) scale(1)}}.auth-card:before{content:"";border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(380px circle at var(--mx) var(--my), #3b82f626, transparent 60%);transition:opacity .3s;position:absolute;inset:0}.auth-card:hover:before{opacity:1}.auth-card:after{content:"";pointer-events:none;background:conic-gradient(from var(--ang), transparent 0 65%, #3b82f6, #06b6d4, #a78bfa, transparent);-webkit-mask-composite:xor;border-radius:calc(1rem + 2px);padding:2px;animation:5s linear infinite spinAng;position:absolute;inset:-2px;-webkit-mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);-webkit-mask-position:0 0,0 0;mask-position:0 0,0 0;-webkit-mask-size:auto,auto;mask-size:auto,auto;-webkit-mask-repeat:repeat,repeat;mask-repeat:repeat,repeat;-webkit-mask-clip:content-box,border-box;mask-clip:content-box,border-box;-webkit-mask-origin:content-box,border-box;mask-origin:content-box,border-box;-webkit-mask-composite:xor;mask-composite:exclude;-webkit-mask-source-type:auto,auto;mask-mode:match-source,match-source}@keyframes spinAng{to{--ang:360deg}}form label{transition:color .25s,transform .25s;display:inline-block}form div:focus-within>label{color:#2563eb;transform:translate(4px)}.tw-caret{vertical-align:-2px;background:#3b82f6;width:2px;height:1em;margin-left:2px;animation:.8s step-end infinite blink;display:inline-block}@keyframes blink{50%{opacity:0}}.btn{transition:background .2s,transform .2s,box-shadow .2s,translate .15s ease-out}.pw-meter{background:#e2e8f0;border-radius:9999px;height:6px;margin-top:8px;overflow:hidden}.pw-fill{border-radius:inherit;width:0;height:100%;transition:width .45s cubic-bezier(.2,.8,.2,1),background-color .3s}.pw-text{min-height:1em;margin-top:4px;font-size:.7rem;font-weight:600;transition:color .3s}.done-overlay{z-index:5;border-radius:inherit;background:#fffffff2;flex-direction:column;justify-content:center;align-items:center;gap:12px;animation:.35s both fadeIn;display:flex;position:absolute;inset:0}@keyframes fadeIn{0%{opacity:0}to{opacity:1}}.done-overlay svg{width:90px;height:90px}.done-overlay circle{fill:none;stroke:#10b981;stroke-width:4px;stroke-dasharray:176;stroke-dashoffset:176px;animation:.6s .1s forwards draw}.done-overlay path{fill:none;stroke:#10b981;stroke-width:5px;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50px;animation:.4s .6s forwards draw}@keyframes draw{to{stroke-dashoffset:0}}.done-overlay p{color:#047857;text-align:center;padding:0 16px;font-weight:700;animation:.5s .8s both slideUp}@media (prefers-reduced-motion:reduce){#fx{display:none}.auth-card:after{animation:none}}</style>
+  <style>@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}#fx{pointer-events:none;z-index:0;width:100%;height:100%;position:fixed;inset:0}.auth-card{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry))}@keyframes cardIn{0%{opacity:0;transform:perspective(900px)rotateX(0)rotateY(0)translateY(40px)scale(.94)}to{opacity:1;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0) scale(1)}}.auth-card:before{content:"";border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(380px circle at var(--mx) var(--my), #3b82f626, transparent 60%);transition:opacity .3s;position:absolute;inset:0}.auth-card:hover:before{opacity:1}.auth-card:after{content:"";pointer-events:none;background:conic-gradient(from var(--ang), transparent 0 65%, #3b82f6, #06b6d4, #a78bfa, transparent);-webkit-mask-composite:xor;border-radius:calc(1rem + 2px);padding:2px;animation:5s linear infinite spinAng;position:absolute;inset:-2px;-webkit-mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);-webkit-mask-position:0 0,0 0;mask-position:0 0,0 0;-webkit-mask-size:auto,auto;mask-size:auto,auto;-webkit-mask-repeat:repeat,repeat;mask-repeat:repeat,repeat;-webkit-mask-clip:content-box,border-box;mask-clip:content-box,border-box;-webkit-mask-origin:content-box,border-box;mask-origin:content-box,border-box;-webkit-mask-composite:xor;mask-composite:exclude;-webkit-mask-source-type:auto,auto;mask-mode:match-source,match-source}@keyframes spinAng{to{--ang:360deg}}form label{transition:color .25s,transform .25s;display:inline-block}form div:focus-within>label{color:#2563eb;transform:translate(4px)}.tw-caret{vertical-align:-2px;background:#3b82f6;width:2px;height:1em;margin-left:2px;animation:.8s step-end infinite blink;display:inline-block}@keyframes blink{50%{opacity:0}}.btn{transition:background .2s,transform .2s,box-shadow .2s,translate .15s ease-out}.pw-meter{background:#e2e8f0;border-radius:9999px;height:6px;margin-top:8px;overflow:hidden}.pw-fill{border-radius:inherit;width:0;height:100%;transition:width .45s cubic-bezier(.2,.8,.2,1),background-color .3s}.pw-text{min-height:1em;margin-top:4px;font-size:.7rem;font-weight:600;transition:color .3s}.done-overlay{z-index:5;border-radius:inherit;background:#fffffff2;flex-direction:column;justify-content:center;align-items:center;gap:12px;animation:.35s both fadeIn;display:flex;position:absolute;inset:0}@keyframes fadeIn{0%{opacity:0}to{opacity:1}}.done-overlay svg{width:90px;height:90px}.done-overlay circle{fill:none;stroke:#10b981;stroke-width:4px;stroke-dasharray:176;stroke-dashoffset:176px;animation:.6s .1s forwards draw}.done-overlay path{fill:none;stroke:#10b981;stroke-width:5px;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50px;animation:.4s .6s forwards draw}@keyframes draw{to{stroke-dashoffset:0}}.done-overlay p{color:#047857;text-align:center;padding:0 16px;font-weight:700;animation:.5s .8s both slideUp}body{transition:opacity .28s}body.leaving{opacity:0}@media (prefers-reduced-motion:reduce){#fx{display:none}.auth-card:after{animation:none}}</style>
   <!-- FX-PRO2 css -->
   <style>#float-icons{pointer-events:none;z-index:0;position:fixed;inset:0;overflow:hidden}.fi{opacity:0;animation:floatUp var(--d) linear var(--dl) infinite;position:absolute;bottom:-70px}@keyframes floatUp{0%{opacity:0;transform:translate(0)rotate(0)}10%{opacity:.35}50%{transform:translate(var(--sw), -55vh) rotate(180deg)}90%{opacity:.35}to{opacity:0;transform:translateY(-115vh)rotate(360deg)}}#cursor-glow{pointer-events:none;z-index:0;will-change:transform;background:radial-gradient(circle,#3b82f633,#0000 65%);border-radius:9999px;width:320px;height:320px;margin:-160px 0 0 -160px;position:fixed;top:0;left:0}.click-ring{pointer-events:none;z-index:40;border:2px solid #3b82f6a6;border-radius:9999px;width:12px;height:12px;margin:-6px 0 0 -6px;animation:.7s ease-out forwards ringOut;position:fixed}@keyframes ringOut{to{opacity:0;transform:scale(9)}}.brand-float{cursor:pointer;transition:scale .25s,rotate .7s cubic-bezier(.34,1.56,.64,1)}.brand-float:hover{scale:1.12}.input.is-ok{border-color:#10b981;animation:.6s okPulse;box-shadow:0 0 0 3px #10b98126}.input.is-bad{border-color:#f43f5e;animation:.4s inputShake;box-shadow:0 0 0 3px #f43f5e26}@keyframes okPulse{0%{box-shadow:0 0 #10b9818c}to{box-shadow:0 0 0 12px #10b98100}}@keyframes inputShake{0%,to{translate:0}25%{translate:-6px}50%{translate:6px}75%{translate:-3px}}.caps-warn{opacity:0;color:#b45309;max-height:0;font-size:.72rem;font-weight:600;transition:max-height .3s,opacity .3s,margin .3s;overflow:hidden}.caps-warn.show{opacity:1;max-height:24px;margin-top:6px}@media (prefers-reduced-motion:reduce){#float-icons,#cursor-glow{display:none}}</style>
   <link rel="stylesheet" crossorigin href="/assets/style-DE0l--XY.css">
   <link rel="stylesheet" crossorigin href="/assets/password-toggle-BKXlKca1.css">
-  <link rel="stylesheet" crossorigin href="/assets/auth-DI7OOO7v.css">
   <script>window.SMART_CAMPUS_API_URL = "http://localhost:7630/api";</script>
 </head>
 <body class="min-h-screen auth-bg flex items-center justify-center p-4">
@@ -24,25 +24,25 @@
   <div class="bg-orb bg-orb-3"></div>
   <div class="auth-card w-full max-w-lg bg-white/95 backdrop-blur rounded-2xl shadow-xl p-8 border border-white">
     <div class="brand-float w-12 h-12 mx-auto rounded-xl bg-blue-600 text-white text-xl font-bold flex items-center justify-center shadow-lg shadow-blue-600/30">SC</div>
-    <h1 class="anim-title anim-item text-2xl font-bold text-center mt-3" style="--i:0">Create your student account</h1>
-    <p class="anim-item text-center text-slate-500 text-sm mb-6" style="--i:1">Use your college details to access the Smart Campus portal.</p>
+    <h1 class="anim-title anim-item text-2xl font-bold text-center mt-3" style="--i:0">Student Registration</h1>
+    <p class="anim-item text-center text-slate-500 text-sm mb-6" style="--i:1">Create your Smart Campus student portal account</p>
 
     <form id="registerForm" class="space-y-3" novalidate>
       <div class="anim-item grid sm:grid-cols-2 gap-3" style="--i:2">
         <div>
-          <label for="regName" class="text-xs font-semibold text-slate-700">Full name *</label>
+          <label for="regName" class="text-xs font-semibold text-slate-700">Full Name *</label>
           <input id="regName" name="name" required minlength="2" autocomplete="name"
                  class="input mt-1" placeholder="e.g. Mahedi Hasan" />
         </div>
         <div>
-          <label for="regRoll" class="text-xs font-semibold text-slate-700">Roll number / student ID *</label>
+          <label for="regRoll" class="text-xs font-semibold text-slate-700">Roll / Student ID *</label>
           <input id="regRoll" name="roll" required autocomplete="off"
-                 class="input mt-1" placeholder="e.g. 2266084" />
+                 class="input mt-1" placeholder="e.g. CSE-2401" />
         </div>
       </div>
 
       <div class="anim-item" style="--i:3">
-        <label for="regEmail" class="text-xs font-semibold text-slate-700">Email address *</label>
+        <label for="regEmail" class="text-xs font-semibold text-slate-700">Email Address *</label>
         <input id="regEmail" name="email" type="email" required autocomplete="email"
                class="input mt-1" placeholder="student@gmail.com" />
       </div>
@@ -51,9 +51,12 @@
         <div class="sm:col-span-2">
           <label for="deptSelect" class="text-xs font-semibold text-slate-700">Department</label>
           <select id="deptSelect" name="department" class="input mt-1">
-            <option value="">Choose a department (optional)</option>
+            <option value="">Select department (optional)</option>
+            <option value="computer">Computer</option>
+            <option value="civil">Civil</option>
+            <option value="mechanical">Mechanical</option>
+            <option value="electrical">Electrical</option>
           </select>
-          <p id="departmentHelp" class="mt-1 text-xs text-amber-700" aria-live="polite"></p>
         </div>
         <div>
           <label for="regSemester" class="text-xs font-semibold text-slate-700">Semester</label>
@@ -64,7 +67,7 @@
 
       <div class="anim-item grid sm:grid-cols-2 gap-3" style="--i:5">
         <div>
-          <label for="regPhone" class="text-xs font-semibold text-slate-700">Phone number (optional)</label>
+          <label for="regPhone" class="text-xs font-semibold text-slate-700">Phone (optional)</label>
           <input id="regPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel"
                  pattern="01[3-9][0-9]{8}" title="11-digit number, e.g. 01712345678"
                  class="input mt-1" placeholder="01XXXXXXXXX" />
@@ -72,22 +75,22 @@
         <div>
           <label for="regAddress" class="text-xs font-semibold text-slate-700">Address (optional)</label>
           <input id="regAddress" name="address" autocomplete="street-address"
-                 class="input mt-1" placeholder="City or campus residence" />
+                 class="input mt-1" placeholder="City / Campus Hall" />
         </div>
       </div>
 
       <div class="anim-item" style="--i:6">
-        <label for="regPassword" class="text-xs font-semibold text-slate-700">Password * (at least 6 characters)</label>
+        <label for="regPassword" class="text-xs font-semibold text-slate-700">Password * (min 6 chars)</label>
         <input id="regPassword" name="password" type="password" required minlength="6"
                autocomplete="new-password" class="input mt-1" placeholder="Create password" />
       </div>
 
-      <button type="submit" class="anim-item btn w-full py-3 mt-2" style="--i:7">Create account</button>
+      <button type="submit" class="anim-item btn w-full py-3 mt-2" style="--i:7">Create Student Account</button>
       <p id="msg" class="text-sm text-center text-rose-600" role="alert" aria-live="polite"></p>
     </form>
 
     <p class="anim-item text-center text-sm text-slate-600 mt-5" style="--i:8">
-      Already have an account? <a href="index.html" class="anim-link text-blue-600 font-semibold">Sign in</a>
+      Already have an account? <a href="index.html" class="anim-link text-blue-600 font-semibold">Login here</a>
     </p>
   </div>
 
@@ -101,15 +104,15 @@
     (async () => {
       try {
         const res = await fetch(API_URL + "/departments/public");
-        if (!res.ok) throw new Error("Unable to load departments");
-        const depts = await res.json();
-        document.getElementById("deptSelect").innerHTML =
-          '<option value="">Choose a department (optional)</option>' +
-          options(depts, (d) => `${d.name} (${d.code})`);
-      } catch {
-        document.getElementById("departmentHelp").textContent =
-          "The department list is unavailable. You can continue without selecting one.";
-      }
+        if (res.ok) {
+          const depts = await res.json();
+          if (Array.isArray(depts) && depts.length) {
+            document.getElementById("deptSelect").innerHTML =
+              '<option value="">Select department (optional)</option>' +
+              options(depts, (d) => `${d.name} (${d.code})`);
+          }
+        }
+      } catch {}
     })();
 
     form.addEventListener("submit", async (e) => {
@@ -129,7 +132,7 @@
 
       const btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
-      btn.textContent = "Creating account...";
+      btn.textContent = "Creating...";
 
       try {
         if (!data.department) delete data.department;
@@ -145,14 +148,14 @@
         if (!res.ok) throw new Error(result.message || "Registration failed");
 
         msg.className = "text-sm text-center text-emerald-600";
-        msg.textContent = "Account created. Redirecting to sign in...";
+        msg.textContent = "Account created! Redirecting to login...";
         form.reset();
         setTimeout(() => (window.location.href = "index.html"), 1200);
       } catch (err) {
         msg.textContent = err.message;
       } finally {
         btn.disabled = false;
-        btn.textContent = "Create account";
+        btn.textContent = "Create Student Account";
       }
     });
   </script>
@@ -206,6 +209,15 @@
       const card = document.querySelector(".auth-card");
       const msg = document.getElementById("msg");
 
+      /* Page leave fade (link e click korle) */
+      document.addEventListener("click", function (e) {
+        const a = e.target.closest("a[href]");
+        if (!a || a.target || e.ctrlKey || e.metaKey || /^(#|mailto:|tel:|javascript:)/.test(a.getAttribute("href"))) return;
+        e.preventDefault();
+        document.body.classList.add("leaving");
+        setTimeout(() => (location.href = a.href), 280);
+      });
+
       /* Password strength meter (register page) */
       const pw = document.getElementById("regPassword");
       if (pw) {
@@ -217,7 +229,7 @@
         txt.className = "pw-text";
         host.append(meter, txt);
         const fill = meter.firstChild;
-        const L = [["", 0, "#e2e8f0"], ["Weak", 25, "#f43f5e"], ["Fair", 50, "#f59e0b"], ["Good", 75, "#84cc16"], ["Strong", 100, "#10b981"]];
+        const L = [["", 0, "#e2e8f0"], ["Weak", 25, "#f43f5e"], ["Okay", 50, "#f59e0b"], ["Good", 75, "#84cc16"], ["Strong", 100, "#10b981"]];
         pw.addEventListener("input", function () {
           const v = pw.value;
           let s = (v.length >= 6) + (v.length >= 10) + (/[a-z]/.test(v) && /[A-Z]/.test(v)) + (/\d/.test(v) && /[^A-Za-z0-9]/.test(v));
@@ -314,6 +326,22 @@
         })();
       }
 
+      /* Typewriter subtitle */
+      const sub = document.querySelector(".auth-card p.text-slate-500");
+      if (sub) {
+        const full = sub.textContent.trim();
+        sub.style.minHeight = sub.offsetHeight + "px";
+        sub.textContent = "";
+        const cur = document.createElement("span");
+        cur.className = "tw-caret";
+        let i = 0;
+        setTimeout(function step() {
+          sub.textContent = full.slice(0, ++i);
+          sub.appendChild(cur);
+          if (i < full.length) setTimeout(step, 35); else setTimeout(() => cur.remove(), 1800);
+        }, 1100);
+      }
+
       /* Magnetic button */
       const b = document.querySelector(".btn");
       if (b && hover) {
@@ -370,6 +398,26 @@
       }
 
       if (reduce) return;
+
+      /* 4. Title scramble */
+      const h1 = document.querySelector(".auth-card h1");
+      if (h1) {
+        const final = h1.textContent, chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#%&";
+        let busy = false;
+        function scramble() {
+          if (busy) return;
+          busy = true;
+          let f = 0;
+          const total = 28;
+          const id = setInterval(function () {
+            const keep = Math.floor((f / total) * final.length);
+            h1.textContent = final.split("").map((c, i) => (i < keep || c === " " ? c : chars[(Math.random() * chars.length) | 0])).join("");
+            if (++f > total) { clearInterval(id); h1.textContent = final; busy = false; }
+          }, 35);
+        }
+        setTimeout(scramble, 500);
+        h1.addEventListener("mouseenter", scramble);
+      }
 
       /* 5. Floating campus icons */
       const box = document.createElement("div");
