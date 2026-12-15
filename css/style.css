@@ -583,8 +583,22 @@ body.role-teacher:not(.auth-bg) {
 }
 
 @media (max-width: 640px) {
+  body.mobile-nav-open {
+    overflow: hidden;
+  }
+
   #main {
     padding: .85rem;
+  }
+
+  body.auth-bg {
+    min-height: 100dvh;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    align-items: flex-start;
+    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
   }
 
   #main .grid > * {
@@ -633,10 +647,21 @@ body.role-teacher:not(.auth-bg) {
     min-height: 3.75rem;
     padding-left: .85rem;
     padding-right: .85rem;
+    padding-top: max(.75rem, env(safe-area-inset-top));
+  }
+
+  #sidebar {
+    width: min(86vw, 18rem);
+    height: 100dvh;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
   }
 
   #topbar h1 {
     font-size: 1rem;
+  }
+
+  #topbar [id$="Dropdown"] {
+    max-width: calc(100vw - 1.5rem);
   }
 
   .input {
@@ -646,6 +671,16 @@ body.role-teacher:not(.auth-bg) {
   .btn,
   .btn-secondary {
     min-height: 42px;
+  }
+
+  #main .overflow-x-auto {
+    overscroll-behavior-x: contain;
+    touch-action: pan-x;
+  }
+
+  #main .fixed.inset-0 {
+    padding-left: max(.75rem, env(safe-area-inset-left));
+    padding-right: max(.75rem, env(safe-area-inset-right));
   }
 
   .toast-enter {
@@ -658,6 +693,18 @@ body.role-teacher:not(.auth-bg) {
 @media (max-width: 390px) {
   #main .grid.grid-cols-2 {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  #topbar {
+    gap: .35rem;
+  }
+
+  #topbar .flex.items-center.gap-3\.5 {
+    gap: .35rem;
+  }
+
+  #topbar input[type="search"] {
+    padding-right: .65rem;
   }
 }
 

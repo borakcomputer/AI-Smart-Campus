@@ -83,7 +83,19 @@ function toggleSidebar() {
   }
   const hidden = sb.classList.toggle("-translate-x-full");
   if (ov) ov.classList.toggle("hidden", hidden);
+  document.body.classList.toggle("mobile-nav-open", !hidden);
   if (toggle) toggle.setAttribute("aria-expanded", String(!hidden));
+}
+
+function closeMobileSidebar() {
+  if (window.innerWidth >= 768) return;
+  const sb = document.getElementById("sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  const toggle = document.getElementById("sidebarToggle");
+  sb?.classList.add("-translate-x-full");
+  ov?.classList.add("hidden");
+  document.body.classList.remove("mobile-nav-open");
+  toggle?.setAttribute("aria-expanded", "false");
 }
 
 function toggleTopDropdown(id) {
@@ -101,6 +113,43 @@ function userInitials(name) {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() || "")
     .join("") || "SC";
+}
+
+function noticeSeenKey(user) {
+  return `smart-campus-notices-seen:${user?.id || user?.email || "guest"}`;
+}
+
+function getNoticeSeenAt(user) {
+  try {
+    return Number(localStorage.getItem(noticeSeenKey(user))) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+function markNoticesSeen(user, notices) {
+  const latest = Array.isArray(notices)
+    ? notices.reduce((max, notice) => Math.max(max, new Date(notice.createdAt).getTime() || 0), 0)
+    : 0;
+  if (!latest) return;
+  try {
+    localStorage.setItem(noticeSeenKey(user), String(latest));
+  } catch {
+    // Notification state is optional when browser storage is unavailable.
+  }
+}
+
+function setNoticeBadgeCount(count) {
+  ["topbarNotifCount", "sidebarNotifBadge"].forEach((id) => {
+    const badge = document.getElementById(id);
+    if (!badge) return;
+    if (count > 0) {
+      badge.textContent = count > 9 ? "9+" : String(count);
+      badge.classList.remove("hidden");
+    } else {
+      badge.classList.add("hidden");
+    }
+  });
 }
 
 function renderLayout(role, active, title) {
@@ -241,6 +290,21 @@ function renderLayout(role, active, title) {
 
   document.getElementById("main").classList.add("md:ml-64", "transition-[margin]", "duration-300");
 
+  document.querySelectorAll("#sidebar a").forEach((link) => {
+    link.addEventListener("click", closeMobileSidebar);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMobileSidebar();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth >= 768) {
+      document.body.classList.remove("mobile-nav-open");
+      document.getElementById("sidebarOverlay")?.classList.add("hidden");
+    }
+  });
+
   // Keep live clock synced
   setInterval(() => {
     const el = document.getElementById("sidebarLiveClock");
@@ -301,17 +365,13 @@ function renderLayout(role, active, title) {
     api("/notices")
       .then((notices) => {
         if (!Array.isArray(notices)) return;
-        const badge = document.getElementById("topbarNotifCount");
-        const sideBadge = document.getElementById("sidebarNotifBadge");
         const list = document.getElementById("topbarNotifList");
-        if (badge && notices.length > 0) {
-          badge.textContent = String(notices.length > 9 ? "9+" : notices.length);
-          badge.classList.remove("hidden");
-        }
-        if (sideBadge && notices.length > 0) {
-          sideBadge.textContent = String(notices.length > 9 ? "9+" : notices.length);
-          sideBadge.classList.remove("hidden");
-        }
+        if (active === "notices") markNoticesSeen(user, notices);
+        const seenAt = getNoticeSeenAt(user);
+        const unreadCount = active === "notices"
+          ? 0
+          : notices.filter((notice) => (new Date(notice.createdAt).getTime() || 0) > seenAt).length;
+        setNoticeBadgeCount(unreadCount);
         if (list) {
           list.innerHTML = notices.length
             ? notices
