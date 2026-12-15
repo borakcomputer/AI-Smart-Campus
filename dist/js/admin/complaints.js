@@ -1,4 +1,5 @@
 const main = document.getElementById("main");
+main.classList.add("max-w-[1440px]");
 const CATEGORIES = [
   "Classroom/Lab",
   "IT/Network",
@@ -40,37 +41,55 @@ function aiBadge(ai) {
 }
 
 function renderQueue() {
+  const resolvedCount = items.filter((c) => ["Resolved", "Closed"].includes(c.status)).length;
+  const inProgCount = items.filter((c) => ["Assigned", "In Progress", "Under Review"].includes(c.status)).length;
+  const pendingCount = items.filter((c) => ["Submitted", "Reopened"].includes(c.status)).length;
+
   return `
-    <div class="card mb-4 flex flex-wrap gap-3 items-center">
-      <input id="fQ" class="input max-w-xs" placeholder="Search ticket, subject..." value="${esc(filters.q)}" />
-      <select id="fCat" class="input max-w-[180px]"><option value="">All Categories</option>${CATEGORIES.map((c) => `<option ${filters.category === c ? "selected" : ""}>${c}</option>`).join("")}</select>
-      <select id="fSt" class="input max-w-[160px]"><option value="">All Statuses</option>${STATUSES.map((s) => `<option ${filters.status === s ? "selected" : ""}>${s}</option>`).join("")}</select>
-      <select id="fPrio" class="input max-w-[140px]"><option value="">All Priorities</option>${PRIORITIES.map((p) => `<option ${filters.priority === p ? "selected" : ""}>${p}</option>`).join("")}</select>
-      <button onclick="applyFilters()" class="btn-secondary">Filter</button>
-    </div>
-    <div class="card p-0 overflow-x-auto">
-      <table class="table">
-        <thead><tr><th>Ticket</th><th>Subject</th><th>From</th><th>Official</th><th>AI Suggestion</th><th>Status</th><th>Assigned</th><th></th></tr></thead>
-        <tbody>
-          ${
-            items
-              .map(
-                (c) => `
-              <tr>
-                <td class="font-mono text-xs font-semibold text-blue-700">${esc(c.ticketNumber)}</td>
-                <td class="font-medium">${esc(c.subject)}</td>
-                <td class="text-xs">${esc(c.submittedBy?.name || "-")} <span class="text-slate-400">(${esc(c.submitterRole)})</span></td>
-                <td class="text-xs">${esc(c.category)} · <span class="capitalize">${esc(c.priority)}</span></td>
-                <td>${aiBadge(c.aiSuggestion)}</td>
-                <td><span class="badge ${STATUS_STYLE[c.status] || ""}">${esc(c.status)}</span></td>
-                <td class="text-xs">${esc(c.assignedTo?.name || "-")}</td>
-                <td class="text-right"><button class="btn-edit" onclick="openDetail('${esc(c.ticketNumber)}')">Manage</button></td>
-              </tr>`
-              )
-              .join("") || emptyRow(8, "No complaints in queue")
-          }
-        </tbody>
-      </table>
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+      <div class="card xl:col-span-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-bold text-slate-800 text-base">Recent Complaints (${items.length})</h3>
+          <div class="flex flex-wrap gap-2 items-center">
+            <input id="fQ" class="input max-w-[160px] py-1.5 min-h-0" placeholder="Search ticket..." value="${esc(filters.q)}" />
+            <select id="fCat" class="input max-w-[140px] py-1.5 min-h-0"><option value="">Category</option>${CATEGORIES.map((c) => `<option ${filters.category === c ? "selected" : ""}>${c}</option>`).join("")}</select>
+            <select id="fSt" class="input max-w-[130px] py-1.5 min-h-0"><option value="">Status</option>${STATUSES.map((s) => `<option ${filters.status === s ? "selected" : ""}>${s}</option>`).join("")}</select>
+            <select id="fPrio" class="input max-w-[120px] py-1.5 min-h-0"><option value="">Priority</option>${PRIORITIES.map((p) => `<option ${filters.priority === p ? "selected" : ""}>${p}</option>`).join("")}</select>
+            <button onclick="applyFilters()" class="btn-secondary">Filter</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-2xl border border-slate-100">
+          <table class="table">
+            <thead><tr><th>Ticket</th><th>Subject</th><th>From</th><th>AI Suggestion</th><th>Status</th><th>Assigned</th><th></th></tr></thead>
+            <tbody>
+              ${
+                items
+                  .map(
+                    (c) => `
+                  <tr>
+                    <td class="font-mono text-xs font-semibold text-blue-700">${esc(c.ticketNumber)}</td>
+                    <td class="font-semibold text-slate-800">${esc(c.subject)}</td>
+                    <td class="text-xs">${esc(c.submittedBy?.name || "-")} <span class="text-slate-400">(${esc(c.submitterRole)})</span></td>
+                    <td>${aiBadge(c.aiSuggestion)}</td>
+                    <td><span class="badge ${STATUS_STYLE[c.status] || ""}">${esc(c.status)}</span></td>
+                    <td class="text-xs">${esc(c.assignedTo?.name || "-")}</td>
+                    <td class="text-right"><button class="btn-edit" onclick="openDetail('${esc(c.ticketNumber)}')">Manage</button></td>
+                  </tr>`
+                  )
+                  .join("") || emptyRow(7, "No complaints in queue")
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="xl:col-span-4">
+        ${adminDonutCard("Complaint Status", items.length, "Total", [
+          { label: "Resolved", count: resolvedCount, color: "#10b981" },
+          { label: "In Progress", count: inProgCount, color: "#3b82f6" },
+          { label: "Pending", count: pendingCount, color: "#f59e0b" },
+        ])}
+      </div>
     </div>`;
 }
 
@@ -115,8 +134,8 @@ function renderDetailModal() {
   const { complaint: c, history, comments } = activeDetail;
   const ai = c.aiSuggestion;
   return `
-    <div class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-      <div class="bg-white rounded-2xl max-w-4xl w-full p-6 max-h-[90vh] overflow-y-auto space-y-5">
+    <div class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-2.5 sm:p-4">
+      <div class="bg-white rounded-2xl max-w-4xl w-full p-4 sm:p-6 max-h-[90dvh] overflow-y-auto overflow-x-hidden space-y-5">
         <div class="flex justify-between items-start gap-4">
           <div>
             <p class="font-mono text-xs text-blue-700 font-semibold">${esc(c.ticketNumber)}</p>
@@ -148,9 +167,9 @@ function renderDetailModal() {
                   <div class="md:col-span-3"><strong>Reason:</strong> ${esc(ai.reason)} · Review status: <strong class="uppercase">${esc(ai.reviewAction)}</strong> ${ai.safetyFlag ? '· <span class="text-rose-700 font-bold">⚠ Safety Flag</span>' : ""}</div>
                 </div>
                 <form id="aiReviewForm" class="flex flex-wrap gap-2 items-center pt-2 border-t border-violet-200">
-                  <select class="input max-w-[160px]" name="category">${CATEGORIES.map((cat) => `<option ${cat === ai.category ? "selected" : ""}>${cat}</option>`).join("")}</select>
-                  <select class="input max-w-[130px]" name="priority">${PRIORITIES.map((p) => `<option ${p === ai.priority ? "selected" : ""}>${p}</option>`).join("")}</select>
-                  <select class="input max-w-[180px]" name="departmentId"><option value="">Keep/None Dept</option>${options(departments, (d) => d.name, ai.departmentId?._id || ai.departmentId)}</select>
+                  <select class="input w-full sm:w-auto sm:max-w-[160px]" name="category">${CATEGORIES.map((cat) => `<option ${cat === ai.category ? "selected" : ""}>${cat}</option>`).join("")}</select>
+                  <select class="input w-full sm:w-auto sm:max-w-[130px]" name="priority">${PRIORITIES.map((p) => `<option ${p === ai.priority ? "selected" : ""}>${p}</option>`).join("")}</select>
+                  <select class="input w-full sm:w-auto sm:max-w-[180px]" name="departmentId"><option value="">Keep/None Dept</option>${options(departments, (d) => d.name, ai.departmentId?._id || ai.departmentId)}</select>
                   <button type="button" onclick="reviewAi('${c._id}','accept')" class="btn">Accept AI</button>
                   <button type="button" onclick="reviewAi('${c._id}','edit')" class="btn-secondary">Edit & Apply</button>
                   <button type="button" onclick="reviewAi('${c._id}','ignore')" class="btn-danger px-2">Ignore</button>
@@ -224,8 +243,33 @@ function renderDetailModal() {
 }
 
 function render() {
-  main.innerHTML = `
-    <div class="flex gap-2 mb-5">
+  const resolvedCount = items.filter((c) => ["Resolved", "Closed"].includes(c.status)).length;
+  const inProgCount = items.filter((c) => ["Assigned", "In Progress", "Under Review"].includes(c.status)).length;
+  const pendingCount = items.filter((c) => ["Submitted", "Reopened"].includes(c.status)).length;
+
+  const heroSvg = `<svg class="w-44 h-28 anim-float drop-shadow-xl" viewBox="0 0 180 120" fill="none">
+    <ellipse cx="90" cy="108" rx="68" ry="8" fill="#1e1b4b" fill-opacity="0.25"/>
+    <path d="M62 56 C62 39 73 28 88 28 C103 28 114 39 114 56" stroke="#c7d2fe" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="88" cy="52" r="16" fill="#fed7aa"/><path d="M72 49c0-10 7-16 16-16s16 6 16 16c-5-4-11-5-16-5s-11 1-16 5Z" fill="#1e293b"/>
+    <path d="M64 96c0-16 10-25 24-25s24 9 24 25Z" fill="#e0e7ff"/>
+    <rect x="34" y="76" width="38" height="24" rx="4" fill="#312e81"/><rect x="128" y="34" width="36" height="24" rx="8" fill="#ffffff"/>
+  </svg>`;
+
+  main.innerHTML =
+    adminHero({
+      title: "Complaints Management",
+      subtitle: "View, triage with AI, and resolve student and teacher complaints.",
+      ctaLabel: tab === "reports" ? "← Back to Queue" : "Analytics & Reports →",
+      ctaAction: `switchTab('${tab === "reports" ? "queue" : "reports"}')`,
+      svg: heroSvg,
+    }) +
+    adminKpiRow([
+      { label: "Total Complaints", value: items.length, tone: "blue", icon: "💬" },
+      { label: "Resolved", value: resolvedCount, tone: "emerald", icon: "✅" },
+      { label: "In Progress", value: inProgCount, tone: "amber", icon: "⚡" },
+      { label: "Pending", value: pendingCount, tone: "violet", icon: "⏳" },
+    ]) +
+    `<div class="flex gap-2 mb-4">
       <button onclick="switchTab('queue')" class="${tab === "queue" ? "btn" : "btn-secondary"}">Complaint Queue (${items.length})</button>
       <button onclick="switchTab('reports')" class="${tab === "reports" ? "btn" : "btn-secondary"}">Analytics & Reports</button>
     </div>

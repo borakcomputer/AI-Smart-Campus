@@ -1,6 +1,8 @@
 const main = document.getElementById("main");
+main.classList.add("max-w-[1440px]");
 const user = getUser();
 const isTeacher = user.role === "teacher";
+const isStudent = user.role === "student";
 
 const CATEGORIES = [
   "Classroom/Lab",
@@ -91,8 +93,8 @@ function renderDetailModal() {
   const isAssignee = Boolean(c.assignedTo && String(c.assignedTo?._id || c.assignedTo) === String(user.id));
 
   return `
-    <div class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
-      <div class="bg-white rounded-2xl max-w-3xl w-full p-6 max-h-[88vh] overflow-y-auto space-y-5">
+    <div class="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-2.5 sm:p-4">
+      <div class="bg-white rounded-2xl max-w-3xl w-full p-4 sm:p-6 max-h-[90dvh] overflow-y-auto overflow-x-hidden space-y-5">
         <div class="flex justify-between items-start gap-4">
           <div>
             <p class="font-mono text-xs text-blue-700 font-semibold">${esc(c.ticketNumber)}</p>
@@ -181,15 +183,100 @@ function renderDetailModal() {
     </div>`;
 }
 
+function renderStudentSupportCard() {
+  return `
+    <div class="card lg:col-span-4 bg-gradient-to-b from-white via-blue-50/40 to-indigo-100/50 text-center flex flex-col items-center justify-center p-6">
+      <svg class="w-32 h-32 anim-float drop-shadow-xl" viewBox="0 0 130 130" fill="none">
+        <circle cx="65" cy="65" r="52" fill="#e0e7ff" fill-opacity="0.6"/>
+        <path d="M40 60 C40 43 51 32 65 32 C79 32 90 43 90 60" stroke="#4f46e5" stroke-width="5" stroke-linecap="round"/>
+        <rect x="33" y="54" width="10" height="20" rx="5" fill="#4338ca"/>
+        <rect x="87" y="54" width="10" height="20" rx="5" fill="#4338ca"/>
+        <circle cx="65" cy="56" r="17" fill="#fed7aa"/>
+        <path d="M48 53 C48 42 56 37 65 37 C74 37 82 42 82 53 C77 48 70 46 65 46 C60 46 53 48 48 53 Z" fill="#1e293b"/>
+        <path d="M42 96 C42 82 52 75 65 75 C78 75 88 82 88 96 Z" fill="#3b82f6"/>
+        <path d="M90 70 C85 75 78 76 72 75" stroke="#4f46e5" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="70" cy="75" r="3" fill="#4f46e5"/>
+      </svg>
+      <h2 class="text-lg font-bold text-indigo-950 mt-2">We're Here to Help</h2>
+      <p class="text-xs font-medium text-indigo-600 mt-0.5">Submit your complaint</p>
+      <button type="button" onclick="setTab('${tab === "submit" ? "my" : "submit"}')" class="btn mt-5 w-full shadow-lg shadow-indigo-500/25">
+        ${tab === "submit" ? "← Back to My Complaints" : "+ New Complaint"}
+      </button>
+    </div>`;
+}
+
+function renderStudentTable(list) {
+  return `
+    <div class="card lg:col-span-8">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <h3 class="font-bold text-slate-800 text-base">My Complaints</h3>
+        <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">${list.length} Total</span>
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-slate-100">
+        <table class="table">
+          <thead><tr><th>#</th><th>Subject</th><th>Date</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            ${
+              list.length
+                ? list
+                    .map(
+                      (c, i) => `
+                  <tr>
+                    <td class="font-mono text-xs font-semibold text-blue-700">${i + 1} · ${esc(c.ticketNumber)}</td>
+                    <td class="font-medium text-slate-800">${esc(c.subject)}</td>
+                    <td class="text-xs text-slate-500 whitespace-nowrap">${new Date(c.createdAt).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })}</td>
+                    <td><span class="badge ${STATUS_STYLE[c.status] || ""}">${esc(c.status)}</span></td>
+                    <td class="text-right"><button class="btn-edit" onclick="openDetail('${esc(c.ticketNumber)}')">View Details</button></td>
+                  </tr>`
+                    )
+                    .join("")
+                : emptyRow(5, "No complaints submitted yet")
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
 function render() {
-  main.innerHTML = `
-    <div class="flex flex-wrap gap-2 mb-5">
-      <button onclick="setTab('my')" class="${tab === "my" ? "btn" : "btn-secondary"}">My Complaints (${myItems.length})</button>
-      ${isTeacher ? `<button onclick="setTab('assigned')" class="${tab === "assigned" ? "btn" : "btn-secondary"}">Assigned to Me (${assignedItems.length})</button>` : ""}
-      <button onclick="setTab('submit')" class="${tab === "submit" ? "btn" : "btn-secondary"}">+ Submit Complaint</button>
-    </div>
-    ${tab === "submit" ? renderForm() : tab === "assigned" ? renderList(assignedItems, true) : renderList(myItems, false)}
-    ${renderDetailModal()}`;
+  if (isStudent) {
+    main.innerHTML = `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        ${renderStudentSupportCard()}
+        ${tab === "submit" ? `<div class="lg:col-span-8">${renderForm()}</div>` : renderStudentTable(myItems)}
+      </div>
+      ${renderDetailModal()}`;
+  } else {
+    const teacherHero =
+      isTeacher && typeof adminHero === "function"
+        ? adminHero({
+            title: "Complaints & Assigned Tickets",
+            subtitle: "Submit campus complaints or resolve tickets assigned to you.",
+            ctaLabel: tab === "submit" ? "← View Complaints" : "+ Submit Complaint →",
+            ctaAction: `setTab('${tab === "submit" ? "my" : "submit"}')`,
+            svg: `<svg class="w-40 h-26 anim-float drop-shadow-xl" viewBox="0 0 180 120" fill="none">
+              <circle cx="90" cy="52" r="16" fill="#fed7aa"/><path d="M74 49c0-10 7-16 16-16s16 6 16 16c-5-4-11-5-16-5s-11 1-16 5Z" fill="#1e293b"/>
+              <path d="M66 96c0-16 10-25 24-25s24 9 24 25Z" fill="#e0e7ff"/>
+              <path d="M64 56 C64 39 75 28 90 28 C105 28 116 39 116 56" stroke="#c7d2fe" stroke-width="5" stroke-linecap="round"/>
+            </svg>`,
+          }) +
+          adminKpiRow([
+            { label: "My Complaints", value: myItems.length, tone: "blue", icon: "🎫" },
+            { label: "Assigned to Me", value: assignedItems.length, tone: "amber", icon: "📌" },
+            { label: "Resolved", value: [...myItems, ...assignedItems].filter((c) => ["Resolved", "Closed"].includes(c.status)).length, tone: "emerald", icon: "✅" },
+            { label: "In Progress", value: [...myItems, ...assignedItems].filter((c) => ["Assigned", "In Progress"].includes(c.status)).length, tone: "violet", icon: "⚡" },
+          ])
+        : "";
+    main.innerHTML =
+      teacherHero +
+      `<div class="flex flex-wrap gap-2 mb-5">
+        <button onclick="setTab('my')" class="${tab === "my" ? "btn" : "btn-secondary"}">My Complaints (${myItems.length})</button>
+        ${isTeacher ? `<button onclick="setTab('assigned')" class="${tab === "assigned" ? "btn" : "btn-secondary"}">Assigned to Me (${assignedItems.length})</button>` : ""}
+        <button onclick="setTab('submit')" class="${tab === "submit" ? "btn" : "btn-secondary"}">+ Submit Complaint</button>
+      </div>
+      ${tab === "submit" ? renderForm() : tab === "assigned" ? renderList(assignedItems, true) : renderList(myItems, false)}
+      ${renderDetailModal()}`;
+  }
 
   if (tab === "submit") document.getElementById("cForm").onsubmit = submitComplaint;
   if (activeDetail) document.getElementById("commentForm").onsubmit = postComment;
